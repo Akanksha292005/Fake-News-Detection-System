@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detection Results | Fake Detector AI</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="home.html"><i class="bi bi-shield-check-fill"></i> Fake Detector</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><button class="theme-btn" id="darkModeToggle"><i class="bi bi-moon"></i> Dark Mode</button></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- RESULT CARD -->
+<div class="result-card">
+
+<h2 class="fw-bold text-center mb-4" style="color:#06b6d4;">
+<i class="bi bi-graph-up"></i> Detection Results
+</h2>
+
+<!-- STATUS — dynamically updated by script.js -->
+<div class="status fake mb-4">
+  <h4 class="text-danger">❌ Fake News Detected</h4>
+  <p>The analyzed content contains misleading patterns, sensational keywords, and emotional triggers.</p>
+</div>
+
+<!-- CONFIDENCE -->
+<h5 class="fw-bold">AI Confidence Score</h5>
+<div class="progress mb-3">
+  <div class="progress-bar bg-danger" style="width:88%">88%</div>
+</div>
+
+<!-- DYNAMIC FLAGS (filled by script.js if available) -->
+<div class="row g-4 mt-4" id="dynamicFlags">
+  <div class="col-md-4">
+    <div class="feature">
+      <h6><i class="bi bi-exclamation-triangle"></i> Sensational Language</h6>
+      <p>Words like "Breaking", "Shocking" increase fake probability.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature">
+      <h6><i class="bi bi-emoji-angry"></i> Emotional Manipulation</h6>
+      <p>Content uses emotional triggers instead of facts.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature">
+      <h6><i class="bi bi-shield-x"></i> Source Credibility</h6>
+      <p>No verified sources were identified in the content.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BUTTONS -->
+<div class="text-center mt-5">
+  <a href="tool.html" class="btn btn-primary px-4 rounded-pill">
+    <i class="bi bi-arrow-repeat"></i> Analyze Again
+  </a>
+  <button onclick="downloadReport()" class="btn btn-outline-dark px-4 btn-primary rounded-pill ms-3">
+    <i class="bi bi-file-earmark-text"></i> Download Report
+  </button>
+</div>
+
+</div>
+
+<footer>© 2025 Fake Detector AI</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

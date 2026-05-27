@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Fake News Detection Tool</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="home.html"><i class="bi bi-shield-check-fill"></i> Fake Detector</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="history.html">History</a></li>
+                <li class="nav-item"><button class="theme-btn" id="darkModeToggle"><i class="bi bi-moon"></i> Dark Mode</button></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- TOOL -->
+<div class="main-card">
+  <h2 class="text-center fw-bold" style="color:#06b6d4;">
+    <i class="bi bi-cpu"></i> AI Fake News Detection Tool
+  </h2>
+  <p class="text-center">Paste any news article or headline to verify its authenticity using AI</p>
+
+  <textarea id="inputText" class="form-control mb-4" rows="6"
+    placeholder="Paste news content here..."></textarea>
+
+  <div class="text-center">
+    <button class="btn btn-lg btn-analyze" onclick="detect()">
+      <i class="bi bi-search"></i> Analyze
+    </button>
+    <a href="results.html" class="btn btn-lg ms-2" style="background:transparent;border:1px solid #06b6d4;color:#06b6d4;border-radius:8px;">
+      <i class="bi bi-bar-chart"></i> Full Results
+    </a>
+  </div>
+
+  <!-- RESULT BOX -->
+  <div id="resultBox" class="result" style="display:none;">
+    <h4 id="resultTitle"></h4>
+    <p id="resultExplain"></p>
+    <div class="mt-3">
+      <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
+      <small id="confidence"></small>
+    </div>
+    <div class="text-center mt-3">
+      <button onclick="downloadReport()" class="btn btn-sm btn-outline-light rounded-pill">
+        <i class="bi bi-file-earmark-text"></i> Download Report
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 Fake Detector AI</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
